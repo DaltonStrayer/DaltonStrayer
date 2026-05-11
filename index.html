@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dalton Strayer — Growth Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D0D0D;
+    --paper: #F5F2ED;
+    --accent: #1B3A6B;
+    --gold: #C8963E;
+    --mid: #555;
+    --light: #999;
+    --rule: #D8D3CB;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 4rem; background: rgba(245,242,237,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem 6rem 6rem; position: relative; }
+  .hero-left::after { content: ''; position: absolute; right: 0; top: 15%; bottom: 15%; width: 1px; background: linear-gradient(to bottom, transparent, var(--rule), transparent); }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 900; line-height: 1.02; color: var(--accent); margin-bottom: 1.2rem; opacity: 0; animation: fadeUp 0.8s 0.35s forwards; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 400; font-style: italic; color: var(--mid); margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s 0.5s forwards; }
+  .hero-desc { font-size: 0.95rem; color: var(--mid); max-width: 440px; line-height: 1.8; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s 0.65s forwards; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+  .btn-primary { padding: 0.85rem 2rem; background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--accent); transition: all 0.25s; }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-secondary { padding: 0.85rem 2rem; background: transparent; color: var(--accent); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--accent); transition: all 0.25s; }
+  .btn-secondary:hover { background: var(--accent); color: #fff; }
+
+  .hero-right { display: flex; flex-direction: column; justify-content: center; padding: 6rem 6rem 6rem 4rem; gap: 1.5rem; }
+  .stat-card { border: 1px solid var(--rule); padding: 1.8rem 2rem; background: #fff; position: relative; opacity: 0; animation: fadeUp 0.8s forwards; transition: transform 0.25s, box-shadow 0.25s; }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .stat-card:nth-child(1) { animation-delay: 0.5s; }
+  .stat-card:nth-child(2) { animation-delay: 0.65s; margin-left: 2rem; }
+  .stat-card:nth-child(3) { animation-delay: 0.8s; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--gold); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; color: var(--mid); text-transform: uppercase; }
+  .stat-sub { font-size: 0.8rem; color: var(--light); margin-top: 0.4rem; }
+
+  section { padding: 7rem 6rem; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--accent); line-height: 1.15; margin-bottom: 1rem; }
+  .section-intro { font-size: 1rem; color: var(--mid); max-width: 620px; line-height: 1.8; margin-bottom: 4rem; border-left: 2px solid var(--gold); padding-left: 1.5rem; }
+  hr.rule { border: none; border-top: 1px solid var(--rule); margin: 0 6rem; }
+
+  .journey-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); }
+  .journey-card { background: var(--paper); padding: 3rem 2.5rem; transition: background 0.3s; }
+  .journey-card:hover { background: #fff; }
+  .journey-num { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--rule); line-height: 1; margin-bottom: 1rem; transition: color 0.3s; }
+  .journey-card:hover .journey-num { color: var(--gold); }
+  .journey-stage { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .journey-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; line-height: 1.2; }
+  .journey-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.75; }
+
+  .case-study { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; padding: 4.5rem 0; border-bottom: 1px solid var(--rule); }
+  .case-study:last-child { border-bottom: none; }
+  .case-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 0.3rem 0.8rem; margin-bottom: 1.2rem; }
+  .case-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1.2; margin-bottom: 0.8rem; }
+  .case-context { font-size: 0.82rem; color: var(--light); line-height: 1.6; margin-bottom: 1.5rem; }
+  .case-pov { font-size: 0.82rem; color: var(--mid); line-height: 1.7; font-style: italic; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .case-pov strong { font-style: normal; color: var(--gold); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+  .case-problem { font-size: 0.92rem; color: var(--mid); line-height: 1.8; margin-bottom: 2rem; padding: 1.5rem; background: #fff; border-left: 3px solid var(--rule); }
+  .case-problem strong { color: var(--ink); font-weight: 500; }
+  .approach-title { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .approach-steps { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 2rem; }
+  .step { display: flex; gap: 1rem; align-items: flex-start; font-size: 0.88rem; color: var(--mid); line-height: 1.65; }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--gold); font-weight: 500; padding-top: 0.15rem; flex-shrink: 0; width: 1.8rem; }
+  .insight-box { background: var(--accent); color: #fff; padding: 1.2rem 1.5rem; margin-bottom: 2rem; font-size: 0.88rem; line-height: 1.7; }
+  .insight-box strong { color: var(--gold); display: block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .outcome-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .outcome-chip { padding: 0.55rem 1.1rem; border: 1px solid var(--accent); font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+
+  .skills-section { background: var(--accent); padding: 7rem 6rem; color: #fff; }
+  .skills-section .section-label { color: var(--gold); }
+  .skills-section .section-title { color: #fff; }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+  .skill-group-title { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .skill-list li { font-size: 0.85rem; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 0.6rem; }
+  .skill-list li::before { content: ''; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  .contact-section { text-align: center; padding: 8rem 6rem; }
+  .contact-desc { font-size: 1rem; color: var(--mid); max-width: 480px; margin: 0 auto 3rem; line-height: 1.8; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+
+  footer { border-top: 1px solid var(--rule); padding: 2rem 6rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--light); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 2rem 2rem; }
+    .hero-right { padding: 2rem; }
+    .hero-left::after { display: none; }
+    section { padding: 5rem 2rem; }
+    .journey-grid { grid-template-columns: 1fr; }
+    .case-study { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-section { padding: 5rem 2rem; }
+    hr.rule { margin: 0 2rem; }
+    footer { padding: 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dalton Strayer</div>
+  <ul class="nav-links">
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Senior GTM Growth Leader</p>
+    <h1 class="hero-name">Dalton<br>Strayer</h1>
+    <p class="hero-title">Growth Strategy, Experimentation &amp; Analytics</p>
+    <p class="hero-desc">Seven years building and owning growth programs at Adobe across the full subscription lifecycle — from converting first-time users to reactivating lapsed subscribers and monetizing existing ones. I work at the intersection of strategy, data, and execution.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">$80M+</div>
+      <div class="stat-label">GNARR from net-new acquisition</div>
+      <div class="stat-sub">70%+ A/B test win rate across 100+ experiments</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">152%</div>
+      <div class="stat-label">Winback revenue attainment</div>
+      <div class="stat-sub">FY26 annual target exceeded with two quarters remaining</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">$1.5B+</div>
+      <div class="stat-label">Combined ARR under management</div>
+      <div class="stat-sub">Across paid add-on and winback revenue streams</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<section id="approach">
+  <p class="section-label reveal">How I think about growth</p>
+  <h2 class="section-title reveal">End-to-end across<br>the customer journey</h2>
+  <p class="section-intro reveal">Most growth practitioners specialize in one stage of the funnel. Over seven years at Adobe I have owned all three, which means I understand how acquisition decisions affect retention, how reactivation strategy informs acquisition targeting, and how monetization fits into the full lifecycle picture.</p>
+  <div class="journey-grid">
+    <div class="journey-card reveal">
+      <div class="journey-num">01</div>
+      <div class="journey-stage">Stage One</div>
+      <div class="journey-title">Net-New Acquisition</div>
+      <div class="journey-desc">Converting free and freemium users to paid subscribers through experimentation-led growth. Owned strategy, roadmap, and data science end-to-end, building the analytical infrastructure that informed every test decision.</div>
+    </div>
+    <div class="journey-card reveal">
+      <div class="journey-num">02</div>
+      <div class="journey-stage">Stage Two</div>
+      <div class="journey-title">Paid Monetization</div>
+      <div class="journey-desc">Growing revenue from existing subscribers by identifying and executing add-on opportunities. Requires understanding current customer behavior, product fit signals, and the right moment and message to expand a relationship.</div>
+    </div>
+    <div class="journey-card reveal">
+      <div class="journey-num">03</div>
+      <div class="journey-stage">Stage Three</div>
+      <div class="journey-title">Reactivation &amp; Winback</div>
+      <div class="journey-desc">Re-engaging lapsed subscribers through targeted, multi-channel programs. Built the strategy, opportunity sizing model, data infrastructure, and cross-surface execution playbook from scratch to unlock a significant multi-year revenue opportunity.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="work">
+  <p class="section-label reveal">Selected work</p>
+  <h2 class="section-title reveal">How I approach<br>hard growth problems</h2>
+  <p class="section-intro reveal">Each case study describes the problem, the thinking, and the outcome. Specific product names and internal metrics are kept directional to respect confidentiality. The methodology is what matters.</p>
+
+  <!-- CASE 1 -->
+  <div class="case-study reveal">
+    <div class="case-meta">
+      <span class="case-tag">Acquisition</span>
+      <h3 class="case-title">Reducing Cognitive Load to Drive Conversion</h3>
+      <p class="case-context">Enterprise SaaS / Freemium-to-Paid / Product-Led Growth</p>
+      <div class="case-pov">
+        <strong>Core Insight</strong>
+        Most users arriving at a pricing or upsell experience are not there to shop. They are blocked from completing a task. Treating them like active buyers adds friction that kills conversion.
+      </div>
+    </div>
+    <div class="case-content">
+      <div class="case-problem"><strong>The problem:</strong> Conversion rates on a major upsell surface were underperforming. The prevailing assumption was that more choice and information would help users decide. My starting hypothesis was the opposite.</div>
+      <p class="approach-title">My approach</p>
+      <div class="approach-steps">
+        <div class="step"><span class="step-num">01</span><span>Started with user behavior, not conversion numbers. Most traffic arriving at the pricing surface came from premium feature gates — users trying to complete a task, not evaluate plans. That single reframe changed everything downstream.</span></div>
+        <div class="step"><span class="step-num">02</span><span>Ran a full behavioral audit: time on page, return visits, rage click patterns, and drop-off through the purchase funnel. Every issue pointed to the same theme — cognitive overload at the decision point.</span></div>
+        <div class="step"><span class="step-num">03</span><span>Tested removing the lower-tier product option and defaulting to a single product. Reduced a three-way decision into a single evaluation, giving users one thing to assess rather than forcing a comparison before they understood what they needed.</span></div>
+        <div class="step"><span class="step-num">04</span><span>Restructured the plan presentation. Previously, annual and month-to-month options were interleaved across multiple product pods. Reorganized into a radio button model: confirm the product first, then choose the plan. Two sequential decisions instead of one overwhelming one.</span></div>
+        <div class="step"><span class="step-num">05</span><span>Paired the structural changes with CTA optimization. Once the page gave users clarity, the call to action needed to match their intent. Action-oriented, descriptive language outperformed generic options across every permutation tested.</span></div>
+      </div>
+      <div class="outcome-row">
+        <div class="outcome-chip">Significant Conversion Lift</div>
+        <div class="outcome-chip">Improved Retention</div>
+        <div class="outcome-chip">SKU Consolidation Strategy</div>
+        <div class="outcome-chip">Replicated Across Surfaces</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2 -->
+  <div class="case-study reveal">
+    <div class="case-meta">
+      <span class="case-tag">Reactivation</span>
+      <h3 class="case-title">Building a Reactivation Decision Engine</h3>
+      <p class="case-context">Enterprise SaaS / Global / B2C + B2B / Lapsed Subscriber Re-engagement</p>
+      <div class="case-pov">
+        <strong>Core Insight</strong>
+        The majority of lapsed users who return do so within the first month and go back to the same product they left. The entire reactivation system should make that specific return as frictionless as possible first, then expand outward from there.
+      </div>
+    </div>
+    <div class="case-content">
+      <div class="case-problem"><strong>The problem:</strong> No structured winback motion existed. Lapsed subscriber data was fragmented across surfaces with no unified view of behavior, opportunity size, or what was actually driving users to return. The strategy had to be built from the data up.</div>
+      <p class="approach-title">My approach</p>
+      <div class="approach-steps">
+        <div class="step"><span class="step-num">01</span><span>Pulled and analyzed lapsed user behavior across every surface independently since no single dashboard existed. Built the opportunity sizing model from raw source data to establish confidence and secure executive alignment on strategy and promo approach.</span></div>
+        <div class="step"><span class="step-num">02</span><span>Identified two critical behavioral patterns from the data: the majority of returning users come back within the first month with a sharp drop after 12 months, and roughly 60% return to the same product they previously subscribed to. These two insights became the foundation of the entire system.</span></div>
+        <div class="step"><span class="step-num">03</span><span>Built Layer 1 — Frictionless Restart: show each returning user the exact product they left with an optimized CTA as the primary experience. Remove every obstacle between them and restarting the subscription they already know.</span></div>
+        <div class="step"><span class="step-num">04</span><span>Built Layer 2 — Next Best Product: for users who do not restart, surface an ML-powered recommendation rather than a generic catalog. Designed to feel like an intelligent suggestion, not a browsing wall of 22+ products with minimal context.</span></div>
+        <div class="step"><span class="step-num">05</span><span>Built Layer 3 — Premium Upsell: always present the all-inclusive offering as the ceiling option, giving users a complete view while maintaining a clear recommendation hierarchy throughout the flow.</span></div>
+        <div class="step"><span class="step-num">06</span><span>Expanded into B2B with the same behavioral analysis approach. The primary finding was unexpected: a significant portion of single and low-seat B2B contracts return as individual B2C subscribers, expanding the addressable market for B2C tests already in flight.</span></div>
+        <div class="step"><span class="step-num">07</span><span>Used test results from Frictionless Restart and Next Best Product to anchor the LCM team's reactivation strategy, extending the approach's influence beyond the direct growth roadmap.</span></div>
+      </div>
+      <div class="insight-box">
+        <strong>Unexpected finding</strong>
+        The B2B analysis revealed that a meaningful segment of lapsed business contracts re-enter as individual consumer subscribers — a structural behavior the business had not previously mapped. This expanded the addressable market for B2C winback tests already delivering results.
+      </div>
+      <div class="outcome-row">
+        <div class="outcome-chip">72K+ Users Recovered</div>
+        <div class="outcome-chip">45% Recapture Rate</div>
+        <div class="outcome-chip">152% FY Target Attainment</div>
+        <div class="outcome-chip">+27% / +9% / +30% / +8% CVR by Surface</div>
+        <div class="outcome-chip">LCM Strategy Influenced</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 3 -->
+  <div class="case-study reveal">
+    <div class="case-meta">
+      <span class="case-tag">Reactivation</span>
+      <h3 class="case-title">Designing a Desktop Notification Reactivation System</h3>
+      <p class="case-context">Enterprise SaaS / Lapsed Users / In-Product Channel Strategy</p>
+      <div class="case-pov">
+        <strong>Core Insight</strong>
+        A proven winback strategy gives you a blueprint for new channels. The work is not starting over — it is mapping what already works to a new surface and solving the constraints that make it different.
+      </div>
+    </div>
+    <div class="case-content">
+      <div class="case-problem"><strong>The problem:</strong> Desktop notifications are a high-reach channel for lapsed users, but lapsed users typically are not seeing them because they are no longer actively opening the product. The opportunity is real but the constraints are different from every other reactivation surface.</div>
+      <p class="approach-title">My approach</p>
+      <div class="approach-steps">
+        <div class="step"><span class="step-num">01</span><span>Recognized that the success of Frictionless Restart and Next Best Product created a reusable messaging architecture. The core content translates directly to a notification sequence — the channel is new, the strategic logic is not.</span></div>
+        <div class="step"><span class="step-num">02</span><span>Identified the primary risk unique to this channel: notification fatigue leading to uninstalls. Designed the testing strategy around frequency cadence first before optimizing message content.</span></div>
+        <div class="step"><span class="step-num">03</span><span>Mapped a full messaging suite across four objectives: Frictionless Restart (return to your product), Next Best Product (intelligent alternative), free feature re-engagement (keep partially active users connected before they lapse further), and promotional offers (time-sensitive incentive for deeply lapsed segments).</span></div>
+        <div class="step"><span class="step-num">04</span><span>Informed by an earlier segmented engagement test that limited promo cannibalization by targeting users showing disengagement signals rather than the full lapsed base. That test observed a 67% increase in conversions, validating the segmentation logic now built into the DTN design.</span></div>
+      </div>
+      <div class="insight-box">
+        <strong>Strategic note</strong>
+        This program is in active development. The blueprint exists because the underlying strategy has already been validated across other surfaces. The DTN work is an example of how a proven growth system scales into new channels rather than being rebuilt from scratch each time.
+      </div>
+      <div class="outcome-row">
+        <div class="outcome-chip">Blueprint Developed</div>
+        <div class="outcome-chip">67% CVR Lift on Segmented Promo Test</div>
+        <div class="outcome-chip">Four-Layer Messaging Architecture</div>
+        <div class="outcome-chip">Cannibalization Risk Modeled</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 4 -->
+  <div class="case-study reveal">
+    <div class="case-meta">
+      <span class="case-tag">Monetization</span>
+      <h3 class="case-title">Rethinking Add-On Discovery for Existing Subscribers</h3>
+      <p class="case-context">Enterprise SaaS / Paid Subscriber Monetization / B2C + B2B</p>
+      <div class="case-pov">
+        <strong>Core Insight</strong>
+        An ML model solves for relevance but not for business intent. When a company needs to grow specific products while helping users find the right add-on, a custom data-driven solution outperforms pure ML because it can serve both goals simultaneously.
+      </div>
+    </div>
+    <div class="case-content">
+      <div class="case-problem"><strong>The problem:</strong> A large base of existing paid subscribers represented significant untapped add-on revenue. Prior tests existed but were entirely undocumented, leaving no institutional knowledge to build from. The opportunity had to be approached from scratch.</div>
+      <p class="approach-title">My approach</p>
+      <div class="approach-steps">
+        <div class="step"><span class="step-num">01</span><span>Started from zero: pulled raw data and conducted exploratory analysis to understand which add-on products naturally paired with which subscriptions. No prior documentation existed, so the first job was building the foundation of knowledge the team was missing.</span></div>
+        <div class="step"><span class="step-num">02</span><span>Identified natural product pairing patterns in the data — which combinations users chose organically and which represented untapped adjacency opportunities — giving a factual basis for prioritization rather than intuition.</span></div>
+        <div class="step"><span class="step-num">03</span><span>Evaluated whether an ML model was the right solution. Conclusion: ML achieves relevance but cannot account for the business's need to grow specific products. A custom solution prioritizing proven data pairings while introducing targeted growth products outperforms ML for this specific problem.</span></div>
+        <div class="step"><span class="step-num">04</span><span>Designed a merchandising approach that applies the same cognitive load reduction principle from the acquisition work: surface a clear, relevant recommendation rather than exposing the full product catalog with minimal context.</span></div>
+        <div class="step"><span class="step-num">05</span><span>Aligned the test roadmap with engineering and cross-functional partners, prioritizing by revenue potential and strategic fit. Tests are scheduled for Q3.</span></div>
+      </div>
+      <div class="insight-box">
+        <strong>On choosing not to use ML</strong>
+        The most important growth decisions are not always about picking the most sophisticated tool. Understanding the full agenda — user relevance and business growth priorities together — is what leads to the right solution for the specific context.
+      </div>
+      <div class="outcome-row">
+        <div class="outcome-chip">137% FY Target Attainment</div>
+        <div class="outcome-chip">Custom Pairing Model Built</div>
+        <div class="outcome-chip">Q3 Tests Scheduled</div>
+        <div class="outcome-chip">B2C + B2B Coverage</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 5 -->
+  <div class="case-study reveal">
+    <div class="case-meta">
+      <span class="case-tag">Experimentation</span>
+      <h3 class="case-title">CTA as a First Principle</h3>
+      <p class="case-context">Cross-Surface / Acquisition, Reactivation &amp; Monetization</p>
+      <div class="case-pov">
+        <strong>Core Insight</strong>
+        The CTA is the first door every user must walk through to convert. Test it in isolation when you can — a clean signal is worth more than a faster timeline. When you cannot, anchor to prior learnings to build a defensible starting point.
+      </div>
+    </div>
+    <div class="case-content">
+      <div class="case-problem"><strong>The problem:</strong> CTA copy is consistently underinvested in. Most teams treat it as a final detail rather than a primary variable. Across acquisition, reactivation, and monetization surfaces, it is often the highest-leverage change available and the easiest to validate cleanly — if tested correctly.</div>
+      <p class="approach-title">My approach</p>
+      <div class="approach-steps">
+        <div class="step"><span class="step-num">01</span><span>Whenever possible, test CTA in isolation with no simultaneous layout, pricing, or content changes. A clean test produces a signal you can carry forward with confidence. A confounded test produces a result you cannot explain or reuse.</span></div>
+        <div class="step"><span class="step-num">02</span><span>When isolation is not possible and a V1 must be selected, anchor the decision in prior learnings. Tested 10 to 15 CTA permutations on one surface, building a library of what works and why. That library becomes the hypothesis base for every future surface where a clean test is not feasible.</span></div>
+        <div class="step"><span class="step-num">03</span><span>Consistent finding across all surfaces: action-oriented, descriptive CTAs outperform generic ones. Users respond to language that reflects what they are about to do and confirms the value of taking the action. Vague or passive language introduces hesitation at the final step.</span></div>
+        <div class="step"><span class="step-num">04</span><span>Translated winning CTA learnings from acquisition into reactivation and monetization surfaces, adapting message to match each user type's intent while applying the same underlying principles. Different users need different language but the framework for finding it stays the same.</span></div>
+      </div>
+      <div class="outcome-row">
+        <div class="outcome-chip">10-15 Permutations Tested Per Surface</div>
+        <div class="outcome-chip">Learnings Transferred Across Surfaces</div>
+        <div class="outcome-chip">Meaningful Conversion Lifts</div>
+        <div class="outcome-chip">Reusable Hypothesis Library Built</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="skills-section" id="skills">
+  <div style="max-width:1200px;margin:0 auto;">
+    <p class="section-label reveal">Capabilities</p>
+    <h2 class="section-title reveal">What I bring<br>to a growth team</h2>
+    <div class="skills-grid">
+      <div class="reveal">
+        <p class="skill-group-title">Growth Strategy</p>
+        <ul class="skill-list">
+          <li>GTM Planning &amp; Execution</li>
+          <li>Lifecycle Strategy</li>
+          <li>Acquisition &amp; Retention</li>
+          <li>Winback &amp; Reactivation</li>
+          <li>Pricing Strategy</li>
+          <li>Product-Market Fit</li>
+          <li>Funnel Optimization</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <p class="skill-group-title">Experimentation</p>
+        <ul class="skill-list">
+          <li>A/B Test Design &amp; Analysis</li>
+          <li>Roadmap Prioritization</li>
+          <li>Cohort Analysis</li>
+          <li>Behavioral Segmentation</li>
+          <li>Opportunity Sizing</li>
+          <li>Attribution Modeling</li>
+          <li>Statistical Frameworks</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <p class="skill-group-title">Analytics &amp; Data</p>
+        <ul class="skill-list">
+          <li>Adobe Analytics</li>
+          <li>SQL &amp; Python</li>
+          <li>Tableau &amp; Power BI</li>
+          <li>Databricks &amp; Snowflake</li>
+          <li>Contentsquare</li>
+          <li>Alteryx</li>
+          <li>Marketo</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <p class="skill-group-title">Leadership</p>
+        <ul class="skill-list">
+          <li>Cross-functional Pod Leadership</li>
+          <li>Executive Communication</li>
+          <li>Roadmap Ownership</li>
+          <li>Agile &amp; Jira</li>
+          <li>B2C &amp; B2B Strategy</li>
+          <li>Global GTM Execution</li>
+          <li>AI-Augmented Workflows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="contact" class="contact-section">
+  <p class="section-label">Let's connect</p>
+  <h2 class="section-title">Open to the<br>right opportunity</h2>
+  <p class="contact-desc">Targeting senior Growth Manager and GTM roles at companies where experimentation, data, and strategy are taken seriously. Based in Castle Rock, CO and open to remote.</p>
+  <div class="contact-links">
+    <a href="mailto:Daltonstrayer23@gmail.com" class="btn-primary">Daltonstrayer23@gmail.com</a>
+    <a href="https://linkedin.com" class="btn-secondary" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span>Dalton Strayer</span>
+  <span>Castle Rock, CO &nbsp;&middot;&nbsp; (303) 552-4675</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section, .skills-section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; });
+  });
+</script>
+</body>
+</html>

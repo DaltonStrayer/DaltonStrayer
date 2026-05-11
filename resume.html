@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume — Dalton Strayer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0D0D0D;
+    --paper: #F5F2ED;
+    --accent: #1B3A6B;
+    --gold: #C8963E;
+    --mid: #555;
+    --light: #999;
+    --rule: #D8D3CB;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 4rem; background: rgba(245,242,237,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+  .page-header {
+    padding: 9rem 6rem 4rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: flex-end;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .page-header-left {}
+  .page-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.8rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; color: var(--accent); line-height: 1.05; opacity: 0; animation: fadeUp 0.8s 0.35s forwards; }
+  .download-btn { padding: 0.85rem 2rem; background: var(--accent); color: #fff; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--accent); transition: all 0.25s; white-space: nowrap; opacity: 0; animation: fadeUp 0.8s 0.5s forwards; }
+  .download-btn:hover { background: transparent; color: var(--accent); }
+
+  .resume-wrap { max-width: 1200px; margin: 0 auto; padding: 5rem 6rem 8rem; display: grid; grid-template-columns: 280px 1fr; gap: 5rem; }
+
+  /* SIDEBAR */
+  .sidebar {}
+  .sidebar-block { margin-bottom: 3rem; }
+  .sidebar-label { font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
+  .contact-item { font-size: 0.84rem; color: var(--mid); margin-bottom: 0.5rem; line-height: 1.5; }
+  .contact-item a { color: var(--accent); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  .skill-group { margin-bottom: 1.8rem; }
+  .skill-group-name { font-size: 0.78rem; font-weight: 500; color: var(--accent); margin-bottom: 0.6rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag { font-size: 0.72rem; color: var(--mid); background: #fff; border: 1px solid var(--rule); padding: 0.25rem 0.6rem; }
+
+  .achieve-item { display: flex; gap: 0.8rem; margin-bottom: 0.8rem; align-items: flex-start; }
+  .achieve-metric { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--accent); line-height: 1.1; flex-shrink: 0; width: 70px; }
+  .achieve-desc { font-size: 0.78rem; color: var(--mid); line-height: 1.5; }
+
+  /* MAIN */
+  .main-content {}
+  .resume-section { margin-bottom: 3.5rem; }
+  .resume-section-title { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
+
+  .summary-text { font-size: 0.92rem; color: var(--mid); line-height: 1.85; border-left: 2px solid var(--gold); padding-left: 1.2rem; }
+
+  .job { margin-bottom: 2.8rem; }
+  .job-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.2rem; }
+  .job-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .job-dates { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--light); white-space: nowrap; padding-top: 0.3rem; }
+  .job-company { font-size: 0.82rem; font-weight: 500; color: var(--mid); margin-bottom: 0.5rem; }
+  .job-scope { font-size: 0.82rem; color: var(--light); font-style: italic; margin-bottom: 1rem; line-height: 1.6; }
+  .job-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .job-bullets li { font-size: 0.86rem; color: var(--mid); line-height: 1.65; padding-left: 1.2rem; position: relative; }
+  .job-bullets li::before { content: ''; position: absolute; left: 0; top: 0.62rem; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; }
+
+  .edu-item { margin-bottom: 1.2rem; }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--accent); }
+  .edu-school { font-size: 0.84rem; color: var(--mid); }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--light); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  footer { border-top: 1px solid var(--rule); padding: 2rem 6rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--light); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .page-header { padding: 8rem 2rem 3rem; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+    .resume-wrap { grid-template-columns: 1fr; padding: 3rem 2rem 5rem; gap: 3rem; }
+    footer { padding: 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Dalton Strayer</a>
+  <ul class="nav-links">
+    <li><a href="index.html#approach">Approach</a></li>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="resume.html" class="active">Resume</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-left">
+    <p class="page-eyebrow">Full Resume</p>
+    <h1 class="page-title">Dalton Strayer</h1>
+  </div>
+  <a href="mailto:Daltonstrayer23@gmail.com?subject=Resume Request" class="download-btn">Get in Touch</a>
+</div>
+
+<div class="resume-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-block reveal">
+      <p class="sidebar-label">Contact</p>
+      <p class="contact-item">Castle Rock, CO</p>
+      <p class="contact-item"><a href="tel:3035524675">(303) 552-4675</a></p>
+      <p class="contact-item"><a href="mailto:Daltonstrayer23@gmail.com">Daltonstrayer23@gmail.com</a></p>
+      <p class="contact-item"><a href="https://linkedin.com" target="_blank">LinkedIn</a></p>
+    </div>
+
+    <div class="sidebar-block reveal">
+      <p class="sidebar-label">Select Achievements</p>
+      <div class="achieve-item">
+        <div class="achieve-metric">$80M+</div>
+        <div class="achieve-desc">GNARR from net-new acquisition with 70%+ test win rate</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-metric">152%</div>
+        <div class="achieve-desc">Winback FY26 attainment, $4.41M YTD vs. $4M target</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-metric">137%</div>
+        <div class="achieve-desc">Paid Add-On attainment, $6.17M vs. $4.5M target</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-metric">72K+</div>
+        <div class="achieve-desc">Users recovered, $13M book-of-business at 45% recapture rate</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-metric">$55M</div>
+        <div class="achieve-desc">5-year winback opportunity sized and strategy built</div>
+      </div>
+      <div class="achieve-item">
+        <div class="achieve-metric">+85%</div>
+        <div class="achieve-desc">Subscription uplift from Acrobat acquisition roadmap ownership</div>
+      </div>
+    </div>
+
+    <div class="sidebar-block reveal">
+      <p class="sidebar-label">Core Skills</p>
+      <div class="skill-group">
+        <div class="skill-group-name">Growth &amp; GTM</div>
+        <div class="skill-tags">
+          <span class="skill-tag">GTM Strategy</span>
+          <span class="skill-tag">Lifecycle</span>
+          <span class="skill-tag">Winback</span>
+          <span class="skill-tag">Acquisition</span>
+          <span class="skill-tag">Retention</span>
+          <span class="skill-tag">Monetization</span>
+          <span class="skill-tag">Pricing</span>
+          <span class="skill-tag">Funnel Optimization</span>
+          <span class="skill-tag">B2C &amp; B2B</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Experimentation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">Cohort Analysis</span>
+          <span class="skill-tag">Segmentation</span>
+          <span class="skill-tag">Opportunity Sizing</span>
+          <span class="skill-tag">Attribution</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Analytics &amp; Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Adobe Analytics</span>
+          <span class="skill-tag">Databricks</span>
+          <span class="skill-tag">Snowflake</span>
+          <span class="skill-tag">Contentsquare</span>
+          <span class="skill-tag">Alteryx</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Marketo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-block reveal">
+      <p class="sidebar-label">Education</p>
+      <div class="edu-item">
+        <div class="edu-degree">M.S., Marketing &amp; Data Analytics</div>
+        <div class="edu-school">University of Colorado Boulder</div>
+        <div class="edu-year">2022</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">B.S.B.A., Operations &amp; Information Management</div>
+        <div class="edu-school">University of Colorado Boulder</div>
+        <div class="edu-year">2018</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="resume-section reveal">
+      <p class="resume-section-title">Summary</p>
+      <p class="summary-text">Senior GTM Growth leader with 7+ years at Adobe with rare, end-to-end experience across all three stages of the customer revenue journey: net-new acquisition, paid subscriber monetization, and lapsed user reactivation. Currently owns approximately $1.5B in combined ARR across B2C and B2B segments. Uniquely operated as both Growth Manager and embedded data scientist on the Acrobat team, building the analytical infrastructure, experimentation frameworks, and predictive models that drove $80M+ GNARR. Consistent track record of exceeding targets: 152% winback attainment, 137% add-on attainment, and 70%+ A/B test win rate. Translates complex data into GTM strategy that scales globally.</p>
+    </div>
+
+    <div class="resume-section reveal">
+      <p class="resume-section-title">Experience</p>
+
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Senior GTM Global Growth Manager<br>Winback &amp; Paid Add-Ons</div>
+          <div class="job-dates">2024 – Present</div>
+        </div>
+        <div class="job-company">Adobe</div>
+        <div class="job-scope">Owns GTM growth strategy across two customer revenue journey stages: paid subscriber monetization via add-ons and lapsed user reactivation via winback programs, with combined B2C and B2B revenue responsibility spanning approximately $1.5B ARR.</div>
+        <ul class="job-bullets">
+          <li>Exceeded all FY26 revenue targets across both streams: Winback at 152% and Paid Add-Ons at 137%, with combined YTD impact surpassing $10.5M against an $8.5M goal. Scope expanded to include Paid Add-Ons reflecting leadership trust in multi-stream execution.</li>
+          <li>Built end-to-end winback GTM strategy from scratch, sizing a $55M 5-year revenue opportunity, filling data gaps across fragmented surfaces, and securing executive alignment to drive a strong FY26 start.</li>
+          <li>Led global reactivation programs recovering 72K+ users and $13M in book-of-business at a 45% recapture rate. Designed segmented DTN campaigns by lapse duration and reopened the Adobe.com winback channel for the first time since 2023.</li>
+          <li>Authored executive POV on Firefly credit pack merchandising that shaped Q3 test direction. Built analytical case for Reduced Mode as an FY27 growth bet, quantifying approximately 346% YoY ARR growth potential and surfacing a cannibalization risk that reframed leadership's view of organic decline.</li>
+          <li>Scoped high-value test opportunities on the Account Management surface and resolved a reactivation tracking gap affecting nearly a third of winback measurement by driving engineering and leadership escalation to protect revenue visibility.</li>
+          <li>Aligned cross-functional test roadmap across ML-powered recommendations, trial-first flows, and add-on targeting. Owned $6M B2B add-on revenue target and advanced personalization for expansion workflows.</li>
+          <li>Redesigned GTM workflows around AI for data analysis, cohort modeling, and executive communications, enabling parallel execution across 10+ concurrent workstreams while compressing deck-build cycles from days to hours.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-header">
+          <div class="job-title">Senior Acrobat Growth Manager<br>Strategy, Experimentation &amp; Data Science</div>
+          <div class="job-dates">2021 – 2024</div>
+        </div>
+        <div class="job-company">Adobe</div>
+        <div class="job-scope">Served as both Growth Manager and embedded data scientist for the Acrobat acquisition team, owning the full experimentation roadmap while personally building the analytical models, cohort frameworks, and data infrastructure that powered net-new subscriber growth from free and freemium Acrobat Reader users.</div>
+        <ul class="job-bullets">
+          <li>Delivered $80M+ GNARR converting free and freemium Acrobat Reader users to paid subscribers across web, in-product, and desktop surfaces, with a 70%+ A/B test win rate.</li>
+          <li>Owned the full acquisition experimentation roadmap end-to-end across strategy, test design, analysis, and GTM recommendations, driving an 85% uplift in paid subscriptions.</li>
+          <li>Functioned as the team's embedded data scientist, building cohort models, behavioral segmentation, and analytical frameworks from raw data without a dedicated analytics partner.</li>
+          <li>Improved feature discovery and activation (+18%) through customer journey mapping. Presented insights to senior leadership to directly shape product and GTM roadmap decisions.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-header">
+          <div class="job-title">DX GTM Insights Growth Analyst III</div>
+          <div class="job-dates">2021</div>
+        </div>
+        <div class="job-company">Adobe</div>
+        <ul class="job-bullets">
+          <li>Developed dashboards, attribution models, and funnel analytics to improve GTM marketing efficiency and inform growth decisions.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-header">
+          <div class="job-title">Marketing Reporting &amp; Analytics Specialist</div>
+          <div class="job-dates">2019 – 2021</div>
+        </div>
+        <div class="job-company">Adobe</div>
+        <ul class="job-bullets">
+          <li>Automated large-scale marketing reporting systems, reducing manual effort by 70% and enabling real-time KPI tracking across global campaigns.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-header">
+          <div class="job-title">Business Systems Analyst</div>
+          <div class="job-dates">2018 – 2019</div>
+        </div>
+        <div class="job-company">Epsilon</div>
+        <ul class="job-bullets">
+          <li>Delivered SQL-based reporting and campaign analytics across multiple enterprise client accounts.</li>
+        </ul>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<footer>
+  <span>Dalton Strayer</span>
+  <span>Castle Rock, CO &nbsp;&middot;&nbsp; (303) 552-4675</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
