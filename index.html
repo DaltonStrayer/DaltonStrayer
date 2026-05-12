@@ -25,6 +25,7 @@
   .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
   .nav-links a:hover { color: var(--accent); }
 
+  /* HERO */
   .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; }
   .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem 6rem 6rem; position: relative; }
   .hero-left::after { content: ''; position: absolute; right: 0; top: 15%; bottom: 15%; width: 1px; background: linear-gradient(to bottom, transparent, var(--rule), transparent); }
@@ -37,7 +38,6 @@
   .btn-primary:hover { background: transparent; color: var(--accent); }
   .btn-secondary { padding: 0.85rem 2rem; background: transparent; color: var(--accent); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--accent); transition: all 0.25s; }
   .btn-secondary:hover { background: var(--accent); color: #fff; }
-
   .hero-right { display: flex; flex-direction: column; justify-content: center; padding: 6rem 6rem 6rem 4rem; gap: 1.5rem; }
   .stat-card { border: 1px solid var(--rule); padding: 1.8rem 2rem; background: #fff; position: relative; opacity: 0; animation: fadeUp 0.8s forwards; transition: transform 0.25s, box-shadow 0.25s; }
   .stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
@@ -49,12 +49,14 @@
   .stat-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; color: var(--mid); text-transform: uppercase; }
   .stat-sub { font-size: 0.8rem; color: var(--light); margin-top: 0.4rem; }
 
+  /* SECTIONS */
   section { padding: 7rem 6rem; max-width: 1200px; margin: 0 auto; }
   .section-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.8rem; }
   .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--accent); line-height: 1.15; margin-bottom: 1rem; }
   .section-intro { font-size: 1rem; color: var(--mid); max-width: 620px; line-height: 1.8; margin-bottom: 4rem; border-left: 2px solid var(--gold); padding-left: 1.5rem; }
   hr.rule { border: none; border-top: 1px solid var(--rule); margin: 0 6rem; }
 
+  /* JOURNEY */
   .journey-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); }
   .journey-card { background: var(--paper); padding: 3rem 2.5rem; transition: background 0.3s; }
   .journey-card:hover { background: #fff; }
@@ -64,6 +66,7 @@
   .journey-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; line-height: 1.2; }
   .journey-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.75; }
 
+  /* CASE STUDIES */
   .case-study { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; padding: 4.5rem 0; border-bottom: 1px solid var(--rule); }
   .case-study:last-child { border-bottom: none; }
   .case-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 0.3rem 0.8rem; margin-bottom: 1.2rem; }
@@ -71,6 +74,13 @@
   .case-context { font-size: 0.82rem; color: var(--light); line-height: 1.6; margin-bottom: 1.5rem; }
   .case-pov { font-size: 0.82rem; color: var(--mid); line-height: 1.7; font-style: italic; border-top: 1px solid var(--rule); padding-top: 1rem; }
   .case-pov strong { font-style: normal; color: var(--gold); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+  .quick-read { background: #fff; border-left: 3px solid var(--gold); padding: 1.2rem 1.5rem; margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--mid); line-height: 1.75; }
+  .quick-read strong { color: var(--gold); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; display: block; margin-bottom: 0.5rem; font-style: normal; }
+  details { margin-bottom: 1rem; }
+  details summary { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); cursor: pointer; margin-bottom: 1rem; list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: '+'; font-size: 1rem; font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--gold); transition: transform 0.2s; }
+  details[open] summary::before { content: '-'; }
   .case-problem { font-size: 0.92rem; color: var(--mid); line-height: 1.8; margin-bottom: 2rem; padding: 1.5rem; background: #fff; border-left: 3px solid var(--rule); }
   .case-problem strong { color: var(--ink); font-weight: 500; }
   .approach-title { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
@@ -82,6 +92,20 @@
   .outcome-row { display: flex; gap: 1rem; flex-wrap: wrap; }
   .outcome-chip { padding: 0.55rem 1.1rem; border: 1px solid var(--accent); font-size: 0.78rem; color: var(--accent); font-weight: 500; }
 
+  /* AI CALLOUT */
+  .ai-callout { background: var(--ink); color: #fff; padding: 7rem 6rem; }
+  .ai-callout .section-label { color: var(--gold); }
+  .ai-callout .section-title { color: #fff; margin-bottom: 2rem; }
+  .ai-callout-body { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .ai-callout-text { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.85; }
+  .ai-callout-text p { margin-bottom: 1.2rem; }
+  .ai-callout-text p:last-child { margin-bottom: 0; }
+  .ai-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+  .ai-stat { border-left: 2px solid var(--gold); padding-left: 1.5rem; }
+  .ai-stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 0.3rem; }
+  .ai-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+
+  /* SKILLS */
   .skills-section { background: var(--accent); padding: 7rem 6rem; color: #fff; }
   .skills-section .section-label { color: var(--gold); }
   .skills-section .section-title { color: #fff; }
@@ -91,6 +115,7 @@
   .skill-list li { font-size: 0.85rem; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 0.6rem; }
   .skill-list li::before { content: ''; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
 
+  /* CONTACT */
   .contact-section { text-align: center; padding: 8rem 6rem; }
   .contact-desc { font-size: 1rem; color: var(--mid); max-width: 480px; margin: 0 auto 3rem; line-height: 1.8; }
   .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
@@ -113,6 +138,8 @@
     .case-study { grid-template-columns: 1fr; gap: 2rem; }
     .skills-grid { grid-template-columns: repeat(2, 1fr); }
     .skills-section { padding: 5rem 2rem; }
+    .ai-callout { padding: 5rem 2rem; }
+    .ai-callout-body { grid-template-columns: 1fr; gap: 2rem; }
     hr.rule { margin: 0 2rem; }
     footer { padding: 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
   }
@@ -127,25 +154,27 @@
     <li><a href="#work">Work</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="resume.html">Resume</a></li>
   </ul>
 </nav>
 
+<!-- HERO -->
 <div class="hero">
   <div class="hero-left">
     <p class="hero-eyebrow">Senior GTM Growth Leader</p>
     <h1 class="hero-name">Dalton<br>Strayer</h1>
     <p class="hero-title">Growth Strategy, Experimentation &amp; Analytics</p>
-    <p class="hero-desc">Seven years building and owning growth programs at Adobe across the full subscription lifecycle — from converting first-time users to reactivating lapsed subscribers and monetizing existing ones. I work at the intersection of strategy, data, and execution.</p>
+    <p class="hero-desc">Seven years at Adobe owning growth across the full subscription lifecycle. I work at the intersection of strategy, data, and execution — and I've driven results at every stage of the customer journey.</p>
     <div class="hero-cta">
-      <a href="#work" class="btn-primary">View My Work</a>
-      <a href="#contact" class="btn-secondary">Get in Touch</a>
+      <a href="#approach" class="btn-primary">How I Think</a>
+      <a href="#work" class="btn-secondary">See the Work</a>
     </div>
   </div>
   <div class="hero-right">
     <div class="stat-card">
       <div class="stat-num">$80M+</div>
       <div class="stat-label">GNARR from net-new acquisition</div>
-      <div class="stat-sub">70%+ A/B test win rate across 100+ experiments</div>
+      <div class="stat-sub">Driving revenue across the full subscriber journey: net-new acquisition, paid add-ons, and winback</div>
     </div>
     <div class="stat-card">
       <div class="stat-num">152%</div>
@@ -153,19 +182,20 @@
       <div class="stat-sub">FY26 annual target exceeded with two quarters remaining</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">$1.5B+</div>
-      <div class="stat-label">Combined ARR under management</div>
-      <div class="stat-sub">Across paid add-on and winback revenue streams</div>
+      <div class="stat-num">70%+</div>
+      <div class="stat-label">A/B test win rate</div>
+      <div class="stat-sub">Across 100+ experiments in acquisition, reactivation, and monetization</div>
     </div>
   </div>
 </div>
 
 <hr class="rule">
 
+<!-- APPROACH — moved above stats per feedback -->
 <section id="approach">
   <p class="section-label reveal">How I think about growth</p>
   <h2 class="section-title reveal">End-to-end across<br>the customer journey</h2>
-  <p class="section-intro reveal">Most growth practitioners specialize in one stage of the funnel. Over seven years at Adobe I have owned all three, which means I understand how acquisition decisions affect retention, how reactivation strategy informs acquisition targeting, and how monetization fits into the full lifecycle picture.</p>
+  <p class="section-intro reveal">Most growth practitioners own one stage of the funnel. Over seven years at Adobe I have owned all three. That means I understand how acquisition decisions affect retention, how reactivation strategy informs acquisition targeting, and how monetization fits into the full lifecycle picture.</p>
   <div class="journey-grid">
     <div class="journey-card reveal">
       <div class="journey-num">01</div>
@@ -190,10 +220,11 @@
 
 <hr class="rule">
 
+<!-- WORK -->
 <section id="work">
   <p class="section-label reveal">Selected work</p>
   <h2 class="section-title reveal">How I approach<br>hard growth problems</h2>
-  <p class="section-intro reveal">Each case study describes the problem, the thinking, and the outcome. Specific product names and internal metrics are kept directional to respect confidentiality. The methodology is what matters.</p>
+  <p class="section-intro reveal">Each case study describes the problem, the thinking, and the outcome. Specific product names and internal metrics are kept directional to respect confidentiality. The quick read gives you the essential story. Click to go deeper.</p>
 
   <!-- CASE 1 -->
   <div class="case-study reveal">
@@ -207,15 +238,22 @@
       </div>
     </div>
     <div class="case-content">
-      <div class="case-problem"><strong>The problem:</strong> Conversion rates on a major upsell surface were underperforming. The prevailing assumption was that more choice and information would help users decide. My starting hypothesis was the opposite.</div>
-      <p class="approach-title">My approach</p>
-      <div class="approach-steps">
-        <div class="step"><span class="step-num">01</span><span>Started with user behavior, not conversion numbers. Most traffic arriving at the pricing surface came from premium feature gates — users trying to complete a task, not evaluate plans. That single reframe changed everything downstream.</span></div>
-        <div class="step"><span class="step-num">02</span><span>Ran a full behavioral audit: time on page, return visits, rage click patterns, and drop-off through the purchase funnel. Every issue pointed to the same theme — cognitive overload at the decision point.</span></div>
-        <div class="step"><span class="step-num">03</span><span>Tested removing the lower-tier product option and defaulting to a single product. Reduced a three-way decision into a single evaluation, giving users one thing to assess rather than forcing a comparison before they understood what they needed.</span></div>
-        <div class="step"><span class="step-num">04</span><span>Restructured the plan presentation. Previously, annual and month-to-month options were interleaved across multiple product pods. Reorganized into a radio button model: confirm the product first, then choose the plan. Two sequential decisions instead of one overwhelming one.</span></div>
-        <div class="step"><span class="step-num">05</span><span>Paired the structural changes with CTA optimization. Once the page gave users clarity, the call to action needed to match their intent. Action-oriented, descriptive language outperformed generic options across every permutation tested.</span></div>
+      <div class="quick-read">
+        <strong>Quick Read</strong>
+        Conversion rates on a major upsell surface were underperforming. I ran a behavioral audit, identified cognitive overload as the root cause, and restructured the entire decision flow — consolidating SKUs, reorganizing plan presentation, and pairing with CTA optimization. The result was a significant conversion lift that also improved downstream retention.
       </div>
+      <details>
+        <summary>Full case study</summary>
+        <div class="case-problem"><strong>The problem:</strong> Conversion rates on a major upsell surface were underperforming. The prevailing assumption was that more choice and information would help users decide. My starting hypothesis was the opposite.</div>
+        <p class="approach-title">My approach</p>
+        <div class="approach-steps">
+          <div class="step"><span class="step-num">01</span><span>Started with user behavior, not conversion numbers. Most traffic arriving at the pricing surface came from premium feature gates — users trying to complete a task, not evaluate plans. That single reframe changed everything downstream.</span></div>
+          <div class="step"><span class="step-num">02</span><span>Ran a full behavioral audit: time on page, return visits, rage click patterns, and drop-off through the purchase funnel. Every issue pointed to the same theme — cognitive overload at the decision point.</span></div>
+          <div class="step"><span class="step-num">03</span><span>Tested removing the lower-tier product option and defaulting to a single product. Reduced a three-way decision into a single evaluation, giving users one thing to assess rather than forcing a comparison before they understood what they needed.</span></div>
+          <div class="step"><span class="step-num">04</span><span>Restructured the plan presentation. Previously, annual and month-to-month options were interleaved across multiple product pods. Reorganized into a radio button model: confirm the product first, then choose the plan. Two sequential decisions instead of one overwhelming one.</span></div>
+          <div class="step"><span class="step-num">05</span><span>Paired the structural changes with CTA optimization. Once the page gave users clarity, the call to action needed to match their intent. Action-oriented, descriptive language outperformed generic options across every permutation tested.</span></div>
+        </div>
+      </details>
       <div class="outcome-row">
         <div class="outcome-chip">Significant Conversion Lift</div>
         <div class="outcome-chip">Improved Retention</div>
@@ -233,25 +271,32 @@
       <p class="case-context">Enterprise SaaS / Global / B2C + B2B / Lapsed Subscriber Re-engagement</p>
       <div class="case-pov">
         <strong>Core Insight</strong>
-        The majority of lapsed users who return do so within the first month and go back to the same product they left. The entire reactivation system should make that specific return as frictionless as possible first, then expand outward from there.
+        The majority of lapsed users who return do so within the first month and go back to the same product they left. Build the entire reactivation system around making that specific return as frictionless as possible first, then expand outward.
       </div>
     </div>
     <div class="case-content">
-      <div class="case-problem"><strong>The problem:</strong> No structured winback motion existed. Lapsed subscriber data was fragmented across surfaces with no unified view of behavior, opportunity size, or what was actually driving users to return. The strategy had to be built from the data up.</div>
-      <p class="approach-title">My approach</p>
-      <div class="approach-steps">
-        <div class="step"><span class="step-num">01</span><span>Pulled and analyzed lapsed user behavior across every surface independently since no single dashboard existed. Built the opportunity sizing model from raw source data to establish confidence and secure executive alignment on strategy and promo approach.</span></div>
-        <div class="step"><span class="step-num">02</span><span>Identified two critical behavioral patterns from the data: the majority of returning users come back within the first month with a sharp drop after 12 months, and roughly 60% return to the same product they previously subscribed to. These two insights became the foundation of the entire system.</span></div>
-        <div class="step"><span class="step-num">03</span><span>Built Layer 1 — Frictionless Restart: show each returning user the exact product they left with an optimized CTA as the primary experience. Remove every obstacle between them and restarting the subscription they already know.</span></div>
-        <div class="step"><span class="step-num">04</span><span>Built Layer 2 — Next Best Product: for users who do not restart, surface an ML-powered recommendation rather than a generic catalog. Designed to feel like an intelligent suggestion, not a browsing wall of 22+ products with minimal context.</span></div>
-        <div class="step"><span class="step-num">05</span><span>Built Layer 3 — Premium Upsell: always present the all-inclusive offering as the ceiling option, giving users a complete view while maintaining a clear recommendation hierarchy throughout the flow.</span></div>
-        <div class="step"><span class="step-num">06</span><span>Expanded into B2B with the same behavioral analysis approach. The primary finding was unexpected: a significant portion of single and low-seat B2B contracts return as individual B2C subscribers, expanding the addressable market for B2C tests already in flight.</span></div>
-        <div class="step"><span class="step-num">07</span><span>Used test results from Frictionless Restart and Next Best Product to anchor the LCM team's reactivation strategy, extending the approach's influence beyond the direct growth roadmap.</span></div>
+      <div class="quick-read">
+        <strong>Quick Read</strong>
+        No structured winback motion existed. I pulled and analyzed lapsed user behavior from scratch across every surface, identified two key behavioral patterns, and built a three-layer reactivation system (Frictionless Restart, Next Best Product, Premium Upsell) that now exceeds its annual revenue target with two quarters remaining.
       </div>
-      <div class="insight-box">
-        <strong>Unexpected finding</strong>
-        The B2B analysis revealed that a meaningful segment of lapsed business contracts re-enter as individual consumer subscribers — a structural behavior the business had not previously mapped. This expanded the addressable market for B2C winback tests already delivering results.
-      </div>
+      <details>
+        <summary>Full case study</summary>
+        <div class="case-problem"><strong>The problem:</strong> No structured winback motion existed. Lapsed subscriber data was fragmented across surfaces with no unified view of behavior, opportunity size, or what was actually driving users to return. The strategy had to be built from the data up.</div>
+        <p class="approach-title">My approach</p>
+        <div class="approach-steps">
+          <div class="step"><span class="step-num">01</span><span>Pulled and analyzed lapsed user behavior across every surface independently since no single dashboard existed. Built the opportunity sizing model from raw source data to establish confidence and secure executive alignment on strategy and promo approach.</span></div>
+          <div class="step"><span class="step-num">02</span><span>Identified two critical behavioral patterns: the majority of returning users come back within the first month with a sharp drop after 12 months, and roughly 60% return to the same product they previously subscribed to. These two insights became the foundation of the entire system.</span></div>
+          <div class="step"><span class="step-num">03</span><span>Built Layer 1 — Frictionless Restart: show each returning user the exact product they left with an optimized CTA as the primary experience. Remove every obstacle between them and restarting the subscription they already know.</span></div>
+          <div class="step"><span class="step-num">04</span><span>Built Layer 2 — Next Best Product: for users who do not restart, surface an ML-powered recommendation rather than a generic catalog. Designed to feel like an intelligent suggestion, not a browsing wall of 22+ products with minimal context.</span></div>
+          <div class="step"><span class="step-num">05</span><span>Built Layer 3 — Premium Upsell: always present the all-inclusive offering as the ceiling option, giving users a complete view while maintaining a clear recommendation hierarchy throughout the flow.</span></div>
+          <div class="step"><span class="step-num">06</span><span>Expanded into B2B with the same behavioral analysis approach. The primary finding was unexpected: a significant portion of single and low-seat B2B contracts return as individual B2C subscribers, expanding the addressable market for B2C tests already in flight.</span></div>
+          <div class="step"><span class="step-num">07</span><span>Used test results from Frictionless Restart and Next Best Product to anchor the LCM team's reactivation strategy, extending the approach's influence beyond the direct growth roadmap.</span></div>
+        </div>
+        <div class="insight-box">
+          <strong>Unexpected finding</strong>
+          The B2B analysis revealed that a meaningful segment of lapsed business contracts re-enter as individual consumer subscribers — a structural behavior the business had not previously mapped. This expanded the addressable market for B2C winback tests already delivering results.
+        </div>
+      </details>
       <div class="outcome-row">
         <div class="outcome-chip">72K+ Users Recovered</div>
         <div class="outcome-chip">45% Recapture Rate</div>
@@ -270,22 +315,29 @@
       <p class="case-context">Enterprise SaaS / Lapsed Users / In-Product Channel Strategy</p>
       <div class="case-pov">
         <strong>Core Insight</strong>
-        A proven winback strategy gives you a blueprint for new channels. The work is not starting over — it is mapping what already works to a new surface and solving the constraints that make it different.
+        A proven winback strategy is a blueprint for new channels. The work is not starting over — it is mapping what already works to a new surface and solving the constraints that make it different.
       </div>
     </div>
     <div class="case-content">
-      <div class="case-problem"><strong>The problem:</strong> Desktop notifications are a high-reach channel for lapsed users, but lapsed users typically are not seeing them because they are no longer actively opening the product. The opportunity is real but the constraints are different from every other reactivation surface.</div>
-      <p class="approach-title">My approach</p>
-      <div class="approach-steps">
-        <div class="step"><span class="step-num">01</span><span>Recognized that the success of Frictionless Restart and Next Best Product created a reusable messaging architecture. The core content translates directly to a notification sequence — the channel is new, the strategic logic is not.</span></div>
-        <div class="step"><span class="step-num">02</span><span>Identified the primary risk unique to this channel: notification fatigue leading to uninstalls. Designed the testing strategy around frequency cadence first before optimizing message content.</span></div>
-        <div class="step"><span class="step-num">03</span><span>Mapped a full messaging suite across four objectives: Frictionless Restart (return to your product), Next Best Product (intelligent alternative), free feature re-engagement (keep partially active users connected before they lapse further), and promotional offers (time-sensitive incentive for deeply lapsed segments).</span></div>
-        <div class="step"><span class="step-num">04</span><span>Informed by an earlier segmented engagement test that limited promo cannibalization by targeting users showing disengagement signals rather than the full lapsed base. That test observed a 67% increase in conversions, validating the segmentation logic now built into the DTN design.</span></div>
+      <div class="quick-read">
+        <strong>Quick Read</strong>
+        Desktop notifications were an entirely untapped reactivation channel — lapsed users were receiving no targeted outreach beyond generic product updates. I designed a full DTN reactivation system built on the proven messaging architecture from the winback program, with frequency logic, uninstall risk modeling, and a four-layer messaging suite mapped to different user states.
       </div>
-      <div class="insight-box">
-        <strong>Strategic note</strong>
-        This program is in active development. The blueprint exists because the underlying strategy has already been validated across other surfaces. The DTN work is an example of how a proven growth system scales into new channels rather than being rebuilt from scratch each time.
-      </div>
+      <details>
+        <summary>Full case study</summary>
+        <div class="case-problem"><strong>The problem:</strong> Desktop notifications were an underleveraged reactivation channel. Lapsed users were receiving no targeted DTN outreach — the business had not prioritized this audience beyond general product update messages. The opportunity was real and largely untapped, but the constraints are different from every other reactivation surface.</div>
+        <p class="approach-title">My approach</p>
+        <div class="approach-steps">
+          <div class="step"><span class="step-num">01</span><span>Recognized that the success of Frictionless Restart and Next Best Product created a reusable messaging architecture. The core content translates directly to a notification sequence — the channel is new, the strategic logic is not.</span></div>
+          <div class="step"><span class="step-num">02</span><span>Identified the primary risk unique to this channel: notification fatigue leading to uninstalls. Designed the testing strategy around frequency cadence first before optimizing message content.</span></div>
+          <div class="step"><span class="step-num">03</span><span>Mapped a full messaging suite across four objectives: Frictionless Restart (return to your product), Next Best Product (intelligent alternative), free feature re-engagement (keep partially active users connected before they lapse further), and promotional offers (time-sensitive incentive for deeply lapsed segments).</span></div>
+          <div class="step"><span class="step-num">04</span><span>Informed by an earlier segmented engagement test that limited promo cannibalization by targeting users showing disengagement signals rather than the full lapsed base. That test observed a 67% increase in conversions, validating the segmentation logic now built into the DTN design.</span></div>
+        </div>
+        <div class="insight-box">
+          <strong>Where this stands</strong>
+          This program is in active development. The blueprint exists because the underlying strategy has already been validated across other surfaces — this is how a proven growth system expands into new channels rather than being rebuilt each time. Execution is the next step.
+        </div>
+      </details>
       <div class="outcome-row">
         <div class="outcome-chip">Blueprint Developed</div>
         <div class="outcome-chip">67% CVR Lift on Segmented Promo Test</div>
@@ -303,23 +355,30 @@
       <p class="case-context">Enterprise SaaS / Paid Subscriber Monetization / B2C + B2B</p>
       <div class="case-pov">
         <strong>Core Insight</strong>
-        An ML model solves for relevance but not for business intent. When a company needs to grow specific products while helping users find the right add-on, a custom data-driven solution outperforms pure ML because it can serve both goals simultaneously.
+        An ML model solves for relevance but not for business intent. When a company needs to grow specific products while also helping users find the right add-on, a custom data-driven solution outperforms pure ML because it can serve both goals at the same time.
       </div>
     </div>
     <div class="case-content">
-      <div class="case-problem"><strong>The problem:</strong> A large base of existing paid subscribers represented significant untapped add-on revenue. Prior tests existed but were entirely undocumented, leaving no institutional knowledge to build from. The opportunity had to be approached from scratch.</div>
-      <p class="approach-title">My approach</p>
-      <div class="approach-steps">
-        <div class="step"><span class="step-num">01</span><span>Started from zero: pulled raw data and conducted exploratory analysis to understand which add-on products naturally paired with which subscriptions. No prior documentation existed, so the first job was building the foundation of knowledge the team was missing.</span></div>
-        <div class="step"><span class="step-num">02</span><span>Identified natural product pairing patterns in the data — which combinations users chose organically and which represented untapped adjacency opportunities — giving a factual basis for prioritization rather than intuition.</span></div>
-        <div class="step"><span class="step-num">03</span><span>Evaluated whether an ML model was the right solution. Conclusion: ML achieves relevance but cannot account for the business's need to grow specific products. A custom solution prioritizing proven data pairings while introducing targeted growth products outperforms ML for this specific problem.</span></div>
-        <div class="step"><span class="step-num">04</span><span>Designed a merchandising approach that applies the same cognitive load reduction principle from the acquisition work: surface a clear, relevant recommendation rather than exposing the full product catalog with minimal context.</span></div>
-        <div class="step"><span class="step-num">05</span><span>Aligned the test roadmap with engineering and cross-functional partners, prioritizing by revenue potential and strategic fit. Tests are scheduled for Q3.</span></div>
+      <div class="quick-read">
+        <strong>Quick Read</strong>
+        A large base of existing paid subscribers represented untapped add-on revenue, but prior tests were entirely undocumented. I started from scratch, mapped natural product pairing patterns from raw data, evaluated and deliberately chose not to use ML, and designed a custom solution that serves both user relevance and business growth priorities simultaneously.
       </div>
-      <div class="insight-box">
-        <strong>On choosing not to use ML</strong>
-        The most important growth decisions are not always about picking the most sophisticated tool. Understanding the full agenda — user relevance and business growth priorities together — is what leads to the right solution for the specific context.
-      </div>
+      <details>
+        <summary>Full case study</summary>
+        <div class="case-problem"><strong>The problem:</strong> A large base of existing paid subscribers represented significant untapped add-on revenue. Prior tests existed but were entirely undocumented, leaving no institutional knowledge to build from. The opportunity had to be approached from scratch.</div>
+        <p class="approach-title">My approach</p>
+        <div class="approach-steps">
+          <div class="step"><span class="step-num">01</span><span>Started from zero: pulled raw data and conducted exploratory analysis to understand which add-on products naturally paired with which subscriptions. No prior documentation existed, so the first job was building the foundation of knowledge the team was missing.</span></div>
+          <div class="step"><span class="step-num">02</span><span>Identified natural product pairing patterns in the data — which combinations users chose organically and which represented untapped adjacency opportunities — giving a factual basis for prioritization rather than intuition.</span></div>
+          <div class="step"><span class="step-num">03</span><span>Evaluated whether an ML model was the right solution. Conclusion: ML achieves relevance but cannot account for the business's need to grow specific products. A custom solution prioritizing proven data pairings while introducing targeted growth products outperforms ML for this specific problem.</span></div>
+          <div class="step"><span class="step-num">04</span><span>Designed a merchandising approach applying the same cognitive load reduction principle from the acquisition work: surface a clear, relevant recommendation rather than exposing the full product catalog with minimal context.</span></div>
+          <div class="step"><span class="step-num">05</span><span>Aligned the test roadmap with engineering and cross-functional partners, prioritizing by revenue potential and strategic fit. Tests are scheduled for Q3.</span></div>
+        </div>
+        <div class="insight-box">
+          <strong>On choosing not to use ML</strong>
+          The most important growth decisions are not always about picking the most sophisticated tool. Understanding the full agenda — user relevance and business growth priorities together — is what leads to the right solution for the specific context.
+        </div>
+      </details>
       <div class="outcome-row">
         <div class="outcome-chip">137% FY Target Attainment</div>
         <div class="outcome-chip">Custom Pairing Model Built</div>
@@ -341,14 +400,21 @@
       </div>
     </div>
     <div class="case-content">
-      <div class="case-problem"><strong>The problem:</strong> CTA copy is consistently underinvested in. Most teams treat it as a final detail rather than a primary variable. Across acquisition, reactivation, and monetization surfaces, it is often the highest-leverage change available and the easiest to validate cleanly — if tested correctly.</div>
-      <p class="approach-title">My approach</p>
-      <div class="approach-steps">
-        <div class="step"><span class="step-num">01</span><span>Whenever possible, test CTA in isolation with no simultaneous layout, pricing, or content changes. A clean test produces a signal you can carry forward with confidence. A confounded test produces a result you cannot explain or reuse.</span></div>
-        <div class="step"><span class="step-num">02</span><span>When isolation is not possible and a V1 must be selected, anchor the decision in prior learnings. Tested 10 to 15 CTA permutations on one surface, building a library of what works and why. That library becomes the hypothesis base for every future surface where a clean test is not feasible.</span></div>
-        <div class="step"><span class="step-num">03</span><span>Consistent finding across all surfaces: action-oriented, descriptive CTAs outperform generic ones. Users respond to language that reflects what they are about to do and confirms the value of taking the action. Vague or passive language introduces hesitation at the final step.</span></div>
-        <div class="step"><span class="step-num">04</span><span>Translated winning CTA learnings from acquisition into reactivation and monetization surfaces, adapting message to match each user type's intent while applying the same underlying principles. Different users need different language but the framework for finding it stays the same.</span></div>
+      <div class="quick-read">
+        <strong>Quick Read</strong>
+        CTA copy is one of the most underleveraged variables in growth. I've tested 10-15 permutations per surface in controlled isolation, built a transferable hypothesis library, and translated winning patterns across acquisition, reactivation, and monetization. Action-oriented, descriptive CTAs consistently outperform generic ones — and the methodology for finding them travels across surfaces.
       </div>
+      <details>
+        <summary>Full case study</summary>
+        <div class="case-problem"><strong>The problem:</strong> CTA copy is consistently underinvested in. Most teams treat it as a final detail rather than a primary variable. Across acquisition, reactivation, and monetization surfaces, it is often the highest-leverage change available and the easiest to validate cleanly, if tested correctly.</div>
+        <p class="approach-title">My approach</p>
+        <div class="approach-steps">
+          <div class="step"><span class="step-num">01</span><span>Whenever possible, test CTA in isolation with no simultaneous layout, pricing, or content changes. A clean test produces a signal you can carry forward with confidence. A confounded test produces a result you cannot explain or reuse.</span></div>
+          <div class="step"><span class="step-num">02</span><span>When isolation is not possible and a V1 must be selected, anchor the decision in prior learnings. Tested 10 to 15 CTA permutations on one surface, building a library of what works and why. That library becomes the hypothesis base for every future surface where a clean test is not feasible.</span></div>
+          <div class="step"><span class="step-num">03</span><span>Consistent finding across all surfaces: action-oriented, descriptive CTAs outperform generic ones. Users respond to language that reflects what they are about to do and confirms the value of taking the action. Vague or passive language introduces hesitation at the final step.</span></div>
+          <div class="step"><span class="step-num">04</span><span>Translated winning CTA learnings from acquisition into reactivation and monetization surfaces, adapting message to match each user type's intent while applying the same underlying principles. Different users need different language but the framework for finding it stays the same.</span></div>
+        </div>
+      </details>
       <div class="outcome-row">
         <div class="outcome-chip">10-15 Permutations Tested Per Surface</div>
         <div class="outcome-chip">Learnings Transferred Across Surfaces</div>
@@ -357,8 +423,50 @@
       </div>
     </div>
   </div>
+
+  <!-- CASE 6: AI -->
+  <div class="case-study reveal">
+    <div class="case-meta">
+      <span class="case-tag">AI in Practice</span>
+      <h3 class="case-title">Using AI to Go Deeper, Not Just Faster</h3>
+      <p class="case-context">GTM Strategy / Data Analysis / Executive Communication</p>
+      <div class="case-pov">
+        <strong>Core Insight</strong>
+        AI does not replace domain judgment — it removes the time tax on execution. The real value is not moving faster on the same work. It is that analysis goes deeper than was previously possible in the same window, which produces more confident strategy.
+      </div>
+    </div>
+    <div class="case-content">
+      <div class="quick-read">
+        <strong>Quick Read</strong>
+        Managing 10+ concurrent workstreams across two major revenue programs creates a throughput ceiling no single person can push through on effort alone. I rebuilt my GTM workflows around AI as a daily collaborator — not for easily automated tasks, but for the high-complexity analytical work where depth matters most. A full strategic POV that previously took weeks now takes less than a week, and in some cases just a few days, with greater analytical depth than was possible before.
+      </div>
+      <details>
+        <summary>Full case study</summary>
+        <div class="case-problem"><strong>The problem:</strong> Operating across winback and paid add-on programs simultaneously — each with its own data sources, stakeholders, test roadmap, and executive reporting cadence — creates a throughput ceiling. The question was not how to do the same work faster but how to raise the quality of analysis across all of it at the same time.</div>
+        <p class="approach-title">My approach</p>
+        <div class="approach-steps">
+          <div class="step"><span class="step-num">01</span><span>Applied AI specifically to high-complexity work where depth matters: behavioral data analysis, cohort modeling, opportunity sizing, and executive narrative building. Not to automate simple tasks but to go further on hard ones.</span></div>
+          <div class="step"><span class="step-num">02</span><span>Used AI to compress the research and synthesis phase of strategic POV development. Work that previously required weeks of iteration — pulling data, identifying patterns, stress-testing hypotheses, structuring the argument — now comes together in less than a week, and sometimes a few days.</span></div>
+          <div class="step"><span class="step-num">03</span><span>The key is that the analysis actually gets better, not just faster. AI surfaces connections across large data sets that would take much longer to find manually, which means the strategy is built on more complete information.</span></div>
+          <div class="step"><span class="step-num">04</span><span>Domain judgment stays human throughout. AI produces the analysis. I decide what it means, whether to trust it, and what to do about it. That combination is where the real output quality comes from.</span></div>
+          <div class="step"><span class="step-num">05</span><span>Applied across executive deck production and cross-functional communications as well, compressing the time from insight to stakeholder alignment significantly.</span></div>
+        </div>
+        <div class="insight-box">
+          <strong>Why this matters for growth roles</strong>
+          Growth at scale requires operating across many workstreams simultaneously without losing analytical rigor on any of them. AI makes that possible in a way that effort alone cannot. The teams and companies that figure this out first will have a meaningful execution advantage.
+        </div>
+      </details>
+      <div class="outcome-row">
+        <div class="outcome-chip">Full POV in Less Than a Week</div>
+        <div class="outcome-chip">10+ Concurrent Workstreams</div>
+        <div class="outcome-chip">Deeper Analysis, Not Just Faster</div>
+        <div class="outcome-chip">Applied to High-Complexity Work</div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- SKILLS -->
 <div class="skills-section" id="skills">
   <div style="max-width:1200px;margin:0 auto;">
     <p class="section-label reveal">Capabilities</p>
@@ -416,13 +524,14 @@
   </div>
 </div>
 
+<!-- CONTACT -->
 <section id="contact" class="contact-section">
   <p class="section-label">Let's connect</p>
   <h2 class="section-title">Open to the<br>right opportunity</h2>
   <p class="contact-desc">Targeting senior Growth Manager and GTM roles at companies where experimentation, data, and strategy are taken seriously. Based in Castle Rock, CO and open to remote.</p>
   <div class="contact-links">
     <a href="mailto:Daltonstrayer23@gmail.com" class="btn-primary">Daltonstrayer23@gmail.com</a>
-    <a href="https://linkedin.com" class="btn-secondary" target="_blank">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/daltonstrayer/" class="btn-secondary" target="_blank">LinkedIn</a>
   </div>
 </section>
 
